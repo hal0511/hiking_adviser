@@ -1,0 +1,106 @@
+services:
+
+  # -----------------------------------------------
+  # db: DWHがわり
+  # -----------------------------------------------
+  db:
+    image: postgres:17
+    container_name: db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mountain_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - datanet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d mountain_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -----------------------------------------------
+  # ingest: データ取得 + raw投入
+  # -----------------------------------------------
+  ingest:
+    image: python:3.12-slim
+    container_name: ingest
+    volumes:
+      - ./ingest:/app
+    working_dir: /app
+    command: ["python", "main.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - datanet
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: mountain_db
+
+  # -----------------------------------------------
+  # transform: dbt Core による3層変換 (raw→stg→out)
+  # -----------------------------------------------
+  # transform:
+  #   image: python:3.12-slim
+  #   container_name: transform
+  #   volumes:
+  #     - ./transform:/app
+  #   working_dir: /app
+  #   command: ["dbt", "run"]
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - datanet
+  #   environment:
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_USER: admin
+  #     DB_PASSWORD: password
+  #     DB_NAME: mountain_db
+
+  # -----------------------------------------------
+  # dashboard: Dash + Ollama API連携 
+  # -----------------------------------------------
+  # dashboard:
+  #   image: python:3.12-slim
+  #   container_name: dashboard
+  #   volumes:
+  #     - ./dashboard:/app
+  #   working_dir: /app
+  #   command: ["python", "app.py"]
+  #   ports:
+  #     - "8050:8050"
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - datanet
+  #   environment:
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_USER: admin
+  #     DB_PASSWORD: password
+  #     DB_NAME: mountain_db
+  #     OLLAMA_HOST: http://198.168.2.145:11434
+
+# -----------------------------------------------
+# ネットワーク: 全コンテナ共通
+# コンテナ名でホスト名解決できる (例: db:5432)
+# -----------------------------------------------
+networks:
+  datanet:
+    driver: bridge
+
+# -----------------------------------------------
+# ボリューム: Postgresデータ永続化
+# -----------------------------------------------
+volumes:
+  db_data:
