@@ -32,3 +32,20 @@ Phase 3: ダッシュボード
 
 Phase 4: (余裕あれば)  
   └─ トレーニング記録との統合  
+
+# ディレクトリ構成
+```
+project/
+├── Makefile
+├── docker-compose.yml
+└── ingest/
+    ├── Dockerfile
+    ├── pyproject.toml
+    ├── main.py                  ← 指揮者。薄く書く
+    ├── fetcher/
+    │   ├── __init__.py
+    │   └── weather.py           ← Open-Meteo API取得
+    └── loader/
+        ├── __init__.py
+        └── postgres.py          ← raw層への投入
+```

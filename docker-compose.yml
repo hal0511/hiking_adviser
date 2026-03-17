@@ -1,7 +1,7 @@
 services:
 
   # -----------------------------------------------
-  # db: DWHがわり
+  # db: データウェアハウス (BigQuery / Redshift 疑似)
   # -----------------------------------------------
   db:
     image: postgres:17
@@ -23,15 +23,18 @@ services:
       retries: 5
 
   # -----------------------------------------------
-  # ingest: データ取得 + raw投入
+  # ingest: データ取得 + raw投入 (Lambda / Dataflow 疑似)
   # -----------------------------------------------
   ingest:
-    image: python:3.12-slim
+    build:
+      context: ./ingest
+      dockerfile: Dockerfile
     container_name: ingest
     volumes:
       - ./ingest:/app
+      - ingest_venv:/app/.venv
     working_dir: /app
-    command: ["python", "main.py"]
+    command: ["uv", "run", "python", "main.py"]
     depends_on:
       db:
         condition: service_healthy
@@ -46,6 +49,7 @@ services:
 
   # -----------------------------------------------
   # transform: dbt Core による3層変換 (raw→stg→out)
+  # (dbt Cloud / Dataform 疑似)
   # -----------------------------------------------
   # transform:
   #   image: python:3.12-slim
@@ -67,7 +71,7 @@ services:
   #     DB_NAME: mountain_db
 
   # -----------------------------------------------
-  # dashboard: Dash + Ollama API連携 
+  # dashboard: Dash + Ollama API連携 (Looker 疑似)
   # -----------------------------------------------
   # dashboard:
   #   image: python:3.12-slim
@@ -89,7 +93,7 @@ services:
   #     DB_USER: admin
   #     DB_PASSWORD: password
   #     DB_NAME: mountain_db
-  #     OLLAMA_HOST: http://198.168.2.145:11434
+  #     OLLAMA_HOST: http://[mac-miniのIP]:11434
 
 # -----------------------------------------------
 # ネットワーク: 全コンテナ共通
@@ -104,3 +108,4 @@ networks:
 # -----------------------------------------------
 volumes:
   db_data:
+  ingest_venv:

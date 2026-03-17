@@ -1,0 +1,34 @@
+# =============================================================================
+# ingest/pyproject.toml
+# uvが使うプロジェクト設定ファイル。requirements.txtの現代版。
+#
+# requirements.txtとの違い:
+#   - プロジェクトのメタ情報も持てる
+#   - dev依存とprod依存を分けられる
+#   - uv.lockで完全な再現性を担保できる（lockfileはコミットする）
+# =============================================================================
+
+[project]
+name = "ingest"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+dependencies = [
+    # HTTPリクエスト。天気APIやGoogle Maps APIの呼び出しに使う。
+    "requests>=2.32.0",
+
+    # PostgreSQL接続ドライバ。
+    # psycopg2-binary: C拡張をバイナリで提供。コンパイル不要で楽。
+    # 本番ではpsycopg2（ソースビルド）の方が推奨されるが、学習用はbinaryでOK。
+    "psycopg2-binary>=2.9.0",
+
+    # 環境変数を.envファイルから読み込む。
+    # DBのパスワードなどをコードにハードコードしないためのお作法。
+    "python-dotenv>=1.0.0",
+]
+
+[dependency-groups]
+# `uv sync --no-dev` でインストールしないようにできる（Dockerfileで使用）。
+dev = [
+    "pytest>=8.0.0",
+]
