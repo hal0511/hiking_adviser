@@ -1,0 +1,28 @@
+# =============================================================================
+# transform/profiles.yml
+# dbtがDBに繋ぐための接続設定ファイル。
+#
+# 重要な概念:
+#   - プロファイル名: dbt_project.ymlのprofileキーと一致させる
+#   - target: 環境の切り替え（dev/prod）。今はdevだけ。
+#   - schema: dbtがモデルを作成するスキーマ。
+#             ただしdbt_project.ymlで上書きできる（後述）。
+#
+# 注意: 本来~/.dbt/profiles.ymlに置くが、
+#       コンテナ環境では/appに置いて--profiles-dirで指定する。
+#       gitにコミットするので絶対にパスワードを直書きしない。
+# =============================================================================
+ 
+hiking_adviser:          # プロファイル名。dbt_project.ymlと合わせる。
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST') }}"          # 環境変数から取得
+      port: 5432         # デフォルト値も設定できる
+      user: "{{ env_var('DB_USER') }}"
+      password: "{{ env_var('DB_PASSWORD') }}"
+      dbname: "{{ env_var('DB_NAME') }}"
+      schema: stg        # デフォルトスキーマ。dbt_project.ymlで層ごとに上書きする。
+      threads: 4         # 並列実行数。モデルが増えてきたら増やす。
+ 

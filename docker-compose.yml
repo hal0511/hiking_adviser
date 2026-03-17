@@ -51,24 +51,27 @@ services:
   # transform: dbt Core による3層変換 (raw→stg→out)
   # (dbt Cloud / Dataform 疑似)
   # -----------------------------------------------
-  # transform:
-  #   image: python:3.12-slim
-  #   container_name: transform
-  #   volumes:
-  #     - ./transform:/app
-  #   working_dir: /app
-  #   command: ["dbt", "run"]
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - datanet
-  #   environment:
-  #     DB_HOST: db
-  #     DB_PORT: 5432
-  #     DB_USER: admin
-  #     DB_PASSWORD: password
-  #     DB_NAME: mountain_db
+  transform:
+    build:
+      context: ./transform
+      dockerfile: Dockerfile
+    container_name: transform
+    volumes:
+      - ./transform:/app
+      - transform_venv:/app/.venv
+    working_dir: /app
+    command: ["uv", "run", "dbt", "run", "--profiles-dir", "/app"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - datanet
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: mountain_db
 
   # -----------------------------------------------
   # dashboard: Dash + Ollama API連携 (Looker 疑似)
@@ -109,3 +112,4 @@ networks:
 volumes:
   db_data:
   ingest_venv:
+  transform_venv:

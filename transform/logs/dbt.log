@@ -1,0 +1,47 @@
+[0m15:04:58.262923 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9e899220>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9ba48b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9b428c80>]}
+
+
+============================== 15:04:58.281562 | dc437498-8d99-47e4-af5d-1c99eb9c57d0 ==============================
+[0m15:04:58.281562 [info ] [MainThread]: Running with dbt=1.11.7
+[0m15:04:58.281842 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'warn_error': 'None', 'indirect_selection': 'eager', 'partial_parse': 'True', 'use_experimental_parser': 'False', 'profiles_dir': '/app', 'version_check': 'True', 'debug': 'False', 'write_json': 'True', 'quiet': 'False', 'log_cache_events': 'False', 'cache_selected_only': 'False', 'log_path': 'logs', 'static_parser': 'True', 'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'fail_fast': 'False', 'empty': 'False', 'target_path': 'None', 'invocation_command': 'dbt run --profiles-dir /app', 'no_print': 'None', 'introspect': 'True'}
+[0m15:04:58.282091 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /app/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:04:58.282892 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.04174508, "process_in_blocks": "15520", "process_kernel_time": 0.088007, "process_mem_max_rss": "130440", "process_out_blocks": "45379", "process_user_time": 1.421123}
+[0m15:04:58.283102 [debug] [MainThread]: Command `dbt run` failed at 15:04:58.283060 after 0.04 seconds
+[0m15:04:58.283235 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9b538290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9c2c41d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9b433110>]}
+[0m15:04:58.283363 [debug] [MainThread]: Flushing usage events
+[0m15:04:59.032100 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:08:26.932070 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7a611040>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7a6d23c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7afae1e0>]}
+
+
+============================== 15:08:26.948250 | f0be454f-9ed3-4c2a-b59b-0350890ff115 ==============================
+[0m15:08:26.948250 [info ] [MainThread]: Running with dbt=1.11.7
+[0m15:08:26.948529 [debug] [MainThread]: running dbt with arguments {'empty': 'False', 'target_path': 'None', 'cache_selected_only': 'False', 'profiles_dir': '/app', 'printer_width': '80', 'invocation_command': 'dbt run --profiles-dir /app', 'warn_error': 'None', 'log_format': 'default', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'no_print': 'None', 'use_colors': 'True', 'static_parser': 'True', 'log_path': 'logs', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'quiet': 'False', 'introspect': 'True', 'write_json': 'True', 'indirect_selection': 'eager', 'debug': 'False'}
+[0m15:08:26.948764 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /app/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:08:26.949175 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.035279542, "process_in_blocks": "0", "process_kernel_time": 0.073085, "process_mem_max_rss": "130624", "process_out_blocks": "45379", "process_user_time": 1.382626}
+[0m15:08:26.949367 [debug] [MainThread]: Command `dbt run` failed at 15:08:26.949324 after 0.04 seconds
+[0m15:08:26.949511 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7d8ba0c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7a811100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7aaa2150>]}
+[0m15:08:26.949652 [debug] [MainThread]: Flushing usage events
+[0m15:08:27.679579 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:24:56.208129 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff8374af30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff85681850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff849b03e0>]}
+
+
+============================== 15:24:56.227400 | 537dd8a8-0165-44c7-b5a7-80531d95b16a ==============================
+[0m15:24:56.227400 [info ] [MainThread]: Running with dbt=1.8.9
+[0m15:24:56.227666 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/app', 'debug': 'False', 'fail_fast': 'False', 'log_path': 'logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'log_format': 'default', 'static_parser': 'True', 'invocation_command': 'dbt run --profiles-dir /app', 'introspect': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m15:24:56.227914 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /app/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:24:56.228266 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.03458221, "process_in_blocks": "0", "process_kernel_time": 0.054078, "process_mem_max_rss": "318588", "process_out_blocks": "36731", "process_user_time": 1.156673}
+[0m15:24:56.228456 [debug] [MainThread]: Command `dbt run` failed at 15:24:56.228419 after 0.03 seconds
+[0m15:24:56.228591 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff83ec1100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff83ef2600>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff83749760>]}
+[0m15:24:56.228721 [debug] [MainThread]: Flushing usage events

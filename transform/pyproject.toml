@@ -1,0 +1,24 @@
+# =============================================================================
+# transform/pyproject.toml
+# =============================================================================
+ 
+[project]
+name = "transform"
+version = "0.1.0"
+requires-python = ">=3.12"
+ 
+dependencies = [
+    # dbt-core: dbt本体。SQLの実行・依存解決・テスト・ドキュメント生成を担う。
+    "dbt-core>=1.8.0,<1.9.0",
+ 
+    # dbt-postgres: PostgreSQL用のアダプター。
+    # dbtはDB非依存の設計で、アダプターを差し替えるだけで
+    # BigQuery(dbt-bigquery)やSnowflake(dbt-snowflake)にも対応できる。
+    # これがdbtの強みの一つ。
+    "dbt-postgres>=1.8.0,<1.9.0",
+]
+ 
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]

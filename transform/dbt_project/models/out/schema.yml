@@ -1,0 +1,89 @@
+# =============================================================================
+# transform/dbt_project/models/out/schema.yml
+# =============================================================================
+
+version: 2
+
+models:
+  - name: out_avalanche_risk
+    description: >
+      山ごと・日付ごとの雪崩リスクスコアとレベル。
+      表層雪崩・全層雪崩・風速の3軸でリスクを評価する。
+
+    columns:
+      - name: mountain_name
+        tests:
+          - not_null
+
+      - name: date
+        tests:
+          - not_null
+
+      - name: surface_avalanche_risk
+        description: 表層雪崩リスク（HIGH/MEDIUM/LOW）
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+
+      - name: full_depth_avalanche_risk
+        description: 全層雪崩リスク（HIGH/MEDIUM/LOW）
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+
+      - name: wind_safety_level
+        description: 風速による登山可否
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['中止推奨', '要注意', '問題なし']
+
+      - name: overall_risk_level
+        description: 総合リスクレベル
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+
+  - name: out_mountain_summary
+    description: >
+      ダッシュボードの地図表示用サマリー。LLMへのコンテキスト入力にも使う。
+
+    columns:
+      - name: mountain_name
+        tests:
+          - not_null
+
+      - name: date
+        tests:
+          - not_null
+
+      - name: latitude
+        tests:
+          - not_null
+
+      - name: longitude
+        tests:
+          - not_null
+
+      - name: overall_risk_level
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+
+      - name: temp_trend_label
+        description: 気温トレンドの自然言語ラベル
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['急上昇', '上昇', '安定', '低下', '急低下']
+
+      - name: data_type
+        description: 予報か実績か
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['予報', '実績']

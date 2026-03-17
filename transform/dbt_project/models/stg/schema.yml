@@ -1,0 +1,76 @@
+# =============================================================================
+# transform/dbt_project/models/stg/schema.yml
+# =============================================================================
+
+version: 2
+
+models:
+  - name: stg_weather_daily
+    description: >
+      raw.weather_forecastの1時間ごとデータを1日ごとに集約したモデル。
+      気温・降雪・風速の日次サマリーと雪崩リスク計算用の特徴量を持つ。
+
+    columns:
+      - name: mountain_name
+        description: 山の名前
+        tests:
+          - not_null
+          # ダッシュボードのフィルタに使うので空文字もNGにしたい。
+          # accepted_valuesで既知の山名を列挙しておくと、
+          # 想定外の山名が混入したときに検知できる。
+          - accepted_values:
+              values: ['赤岳', '硫黄岳', '天狗岳', '蓼科山', '編笠山']
+
+      - name: date
+        description: 日付
+        tests:
+          - not_null
+
+      # 地図にプロットするために必須。NULLだと地図が壊れる。
+      - name: latitude
+        description: 緯度
+        tests:
+          - not_null
+
+      - name: longitude
+        description: 経度
+        tests:
+          - not_null
+
+      - name: temp_min
+        description: 日最低気温(℃)
+        tests:
+          - not_null
+
+      - name: temp_max
+        description: 日最高気温(℃)
+        tests:
+          - not_null
+
+      - name: temp_avg
+        description: 日平均気温(℃)
+        tests:
+          - not_null
+
+      - name: temp_moving_avg_3d
+        description: 3日移動平均気温(℃)
+
+      - name: temp_rise_24h
+        description: 前日比の気温上昇幅(℃)。全層雪崩リスクの特徴量。
+
+      - name: snowfall_daily
+        description: 日降雪量(cm)
+        tests:
+          - not_null
+
+      - name: windspeed_max
+        description: 日最大風速(m/s)
+        tests:
+          - not_null
+
+      - name: is_below_zero
+        description: 最低気温が0℃以下のとき1、それ以外は0
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

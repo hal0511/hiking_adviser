@@ -40,6 +40,21 @@ rebuild-ingest:
 	docker compose down -v
 	docker compose build --no-cache ingest
 
+# dbtのビルド
+build-transform:
+	docker compose run --rm transform \
+		uv run dbt build \
+		--profiles-dir /app \
+		--project-dir /app/dbt_project
+
+# 失敗レコードもDBに保存する場合
+build-transform-debug:
+	docker compose run --rm transform \
+		uv run dbt build \
+		--store-failures \
+		--profiles-dir /app \
+		--project-dir /app/dbt_project
+
 # --------------------------------------------------------------------------
 # 実行
 # --------------------------------------------------------------------------

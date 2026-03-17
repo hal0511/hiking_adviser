@@ -1,0 +1,43 @@
+# =============================================================================
+# transform/dbt_project/models/stg/sources.yml
+#
+# sources.ymlとは:
+#   dbtが管理していない外部テーブル（ingestが作ったrawテーブルなど）を
+#   dbtに認識させるための定義ファイル。
+#
+#   これを定義することで:
+#   1. {{ source() }}マクロで参照できるようになる
+#   2. dbt docs にソーステーブルの情報も含まれる
+#   3. dbt source freshnessコマンドでデータの鮮度チェックができる
+# =============================================================================
+
+version: 2
+
+sources:
+  - name: hiking_adviser        # source名。{{ source('hiking_adviser', ...) }}で使う。
+    schema: raw                  # 実際のスキーマ名
+    description: "ingestコンテナが投入するrawデータ"
+
+    tables:
+      - name: weather_forecast
+        description: "Open-Meteoから取得した山の天気予報データ（1時間ごと）"
+
+        # freshness: データの鮮度チェック設定
+        # dbt source freshnessを実行すると、
+        # fetched_atが指定時間以内かチェックしてくれる
+        freshness:
+          warn_after: {count: 24, period: hour}   # 24時間以上古いと警告
+          error_after: {count: 48, period: hour}  # 48時間以上古いとエラー
+        loaded_at_field: fetched_at               # 鮮度チェックに使うカラム
+
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+          - name: mountain_name
+            tests:
+              - not_null
+          - name: forecast_time
+            tests:
+              - not_null
