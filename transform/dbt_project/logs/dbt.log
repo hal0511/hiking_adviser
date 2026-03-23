@@ -6175,3 +6175,588 @@ HAVING COUNT(*) > 1
 [0m15:33:04.528153 [debug] [MainThread]: Command `dbt build` succeeded at 15:33:04.528120 after 0.64 seconds
 [0m15:33:04.528291 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff81043770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7e0d6450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7e0f4230>]}
 [0m15:33:04.528410 [debug] [MainThread]: Flushing usage events
+[0m15:35:37.572967 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb987f080>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb9869850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb95c5820>]}
+
+
+============================== 15:35:37.576040 | bf0980e8-fa34-41b6-8abe-a9daad69a45e ==============================
+[0m15:35:37.576040 [info ] [MainThread]: Running with dbt=1.8.9
+[0m15:35:37.576327 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'debug': 'False', 'log_path': '/app/dbt_project/logs', 'fail_fast': 'False', 'profiles_dir': '/app', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt run --profiles-dir /app --project-dir /app/dbt_project', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m15:35:37.621050 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffbb0ba390>]}
+[0m15:35:37.636287 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb9940b00>]}
+[0m15:35:37.637272 [info ] [MainThread]: Registered adapter: postgres=1.8.2
+[0m15:35:37.662956 [debug] [MainThread]: checksum: 132857a23e9d07220246854f7763165174ce9b737cfc7867629ace4294e520b1, vars: {}, profile: , target: , version: 1.8.9
+[0m15:35:37.706547 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m15:35:37.706738 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m15:35:37.722720 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb82098b0>]}
+[0m15:35:37.764150 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffbdc9ed50>]}
+[0m15:35:37.764364 [info ] [MainThread]: Found 3 models, 40 data tests, 1 source, 437 macros
+[0m15:35:37.764536 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb7d590d0>]}
+[0m15:35:37.765506 [info ] [MainThread]: 
+[0m15:35:37.765784 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m15:35:37.767250 [debug] [ThreadPool]: Acquiring new postgres connection 'list_mountain_db'
+[0m15:35:37.771507 [debug] [ThreadPool]: Acquiring new postgres connection 'list_mountain_db'
+[0m15:35:37.779920 [debug] [ThreadPool]: Using postgres connection "list_mountain_db"
+[0m15:35:37.780068 [debug] [ThreadPool]: Using postgres connection "list_mountain_db"
+[0m15:35:37.780209 [debug] [ThreadPool]: On list_mountain_db: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "connection_name": "list_mountain_db"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m15:35:37.780387 [debug] [ThreadPool]: On list_mountain_db: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "connection_name": "list_mountain_db"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m15:35:37.780508 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:35:37.780635 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:35:37.785916 [debug] [ThreadPool]: SQL status: SELECT 7 in 0.005 seconds
+[0m15:35:37.786062 [debug] [ThreadPool]: SQL status: SELECT 7 in 0.006 seconds
+[0m15:35:37.786540 [debug] [ThreadPool]: On list_mountain_db: Close
+[0m15:35:37.786966 [debug] [ThreadPool]: On list_mountain_db: Close
+[0m15:35:37.787803 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_mountain_db, now list_mountain_db_out)
+[0m15:35:37.790479 [debug] [ThreadPool]: Using postgres connection "list_mountain_db_out"
+[0m15:35:37.790641 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_mountain_db, now list_mountain_db_stg)
+[0m15:35:37.790757 [debug] [ThreadPool]: On list_mountain_db_out: BEGIN
+[0m15:35:37.791401 [debug] [ThreadPool]: Using postgres connection "list_mountain_db_stg"
+[0m15:35:37.791528 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m15:35:37.791643 [debug] [ThreadPool]: On list_mountain_db_stg: BEGIN
+[0m15:35:37.791841 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m15:35:37.794806 [debug] [ThreadPool]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.794964 [debug] [ThreadPool]: Using postgres connection "list_mountain_db_out"
+[0m15:35:37.795101 [debug] [ThreadPool]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.795242 [debug] [ThreadPool]: On list_mountain_db_out: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "connection_name": "list_mountain_db_out"} */
+select
+      'mountain_db' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'out'
+    union all
+    select
+      'mountain_db' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'out'
+    union all
+    select
+      'mountain_db' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'out'
+  
+[0m15:35:37.795384 [debug] [ThreadPool]: Using postgres connection "list_mountain_db_stg"
+[0m15:35:37.795570 [debug] [ThreadPool]: On list_mountain_db_stg: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "connection_name": "list_mountain_db_stg"} */
+select
+      'mountain_db' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'stg'
+    union all
+    select
+      'mountain_db' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'stg'
+    union all
+    select
+      'mountain_db' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'stg'
+  
+[0m15:35:37.796671 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.001 seconds
+[0m15:35:37.796776 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.001 seconds
+[0m15:35:37.797204 [debug] [ThreadPool]: On list_mountain_db_stg: ROLLBACK
+[0m15:35:37.797640 [debug] [ThreadPool]: On list_mountain_db_out: ROLLBACK
+[0m15:35:37.797820 [debug] [ThreadPool]: On list_mountain_db_stg: Close
+[0m15:35:37.797952 [debug] [ThreadPool]: On list_mountain_db_out: Close
+[0m15:35:37.799919 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.800055 [debug] [MainThread]: On master: BEGIN
+[0m15:35:37.800157 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m15:35:37.802921 [debug] [MainThread]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.803030 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.803216 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m15:35:37.804651 [debug] [MainThread]: SQL status: SELECT 1 in 0.001 seconds
+[0m15:35:37.805029 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb6abd9a0>]}
+[0m15:35:37.805205 [debug] [MainThread]: On master: ROLLBACK
+[0m15:35:37.805363 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.805451 [debug] [MainThread]: On master: BEGIN
+[0m15:35:37.805662 [debug] [MainThread]: SQL status: BEGIN in 0.000 seconds
+[0m15:35:37.805783 [debug] [MainThread]: On master: COMMIT
+[0m15:35:37.805872 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.805947 [debug] [MainThread]: On master: COMMIT
+[0m15:35:37.806067 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m15:35:37.806176 [debug] [MainThread]: On master: Close
+[0m15:35:37.806374 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m15:35:37.806512 [info ] [MainThread]: 
+[0m15:35:37.810538 [debug] [Thread-1 (]: Began running node model.hiking_adviser.stg_weather_daily
+[0m15:35:37.810759 [info ] [Thread-1 (]: 1 of 3 START sql view model stg.stg_weather_daily .............................. [RUN]
+[0m15:35:37.810979 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_mountain_db_out, now model.hiking_adviser.stg_weather_daily)
+[0m15:35:37.811115 [debug] [Thread-1 (]: Began compiling node model.hiking_adviser.stg_weather_daily
+[0m15:35:37.813973 [debug] [Thread-1 (]: Writing injected SQL for node "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.814882 [debug] [Thread-1 (]: Began executing node model.hiking_adviser.stg_weather_daily
+[0m15:35:37.826267 [debug] [Thread-1 (]: Writing runtime sql for node "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.826987 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.827107 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: BEGIN
+[0m15:35:37.827231 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m15:35:37.830144 [debug] [Thread-1 (]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.830262 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.830421 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.stg_weather_daily"} */
+
+  create view "mountain_db"."stg"."stg_weather_daily__dbt_tmp"
+    
+    
+  as (
+    -- =============================================================================
+-- transform/dbt_project/models/stg/stg_weather_daily.sql
+--
+-- raw.weather_forecastの1時間ごとデータを1日ごとに集約するモデル。
+-- 気温・降雪・風速の日次サマリーと雪崩リスク計算用の特徴量を生成する。
+-- =============================================================================
+
+WITH source AS (
+    SELECT * FROM "mountain_db"."raw"."weather_forecast"
+),
+
+daily_agg AS (
+    SELECT
+        mountain_name,
+        latitude,
+        longitude,
+        elevation,
+        DATE(forecast_time)        AS date,
+
+        -- 気温集計
+        MIN(temperature_2m)        AS temp_min,
+        MAX(temperature_2m)        AS temp_max,
+        AVG(temperature_2m)        AS temp_avg,
+
+        -- 降雪集計 (cmに換算: Open-Meteoのsnowfallはcm単位)
+        SUM(snowfall)              AS snowfall_daily,
+
+        -- 風速集計
+        MAX(windspeed_10m)         AS windspeed_max,
+
+        -- 0℃以下フラグ (最低気温が0℃以下なら1)
+        CASE WHEN MIN(temperature_2m) <= 0 THEN 1 ELSE 0 END AS is_below_zero
+
+    FROM source
+    GROUP BY
+        mountain_name,
+        latitude,
+        longitude,
+        elevation,
+        DATE(forecast_time)
+),
+
+with_features AS (
+    SELECT
+        *,
+
+        -- 3日移動平均気温
+        AVG(temp_avg) OVER (
+            PARTITION BY mountain_name
+            ORDER BY date
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS temp_moving_avg_3d,
+
+        -- 前日比気温上昇幅 (全層雪崩リスク用)
+        temp_avg - LAG(temp_avg) OVER (
+            PARTITION BY mountain_name
+            ORDER BY date
+        ) AS temp_rise_24h,
+
+        -- 72時間累計降雪量 (表層雪崩リスク用)
+        SUM(snowfall_daily) OVER (
+            PARTITION BY mountain_name
+            ORDER BY date
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS snowfall_72h,
+
+        -- 直近7日間の0℃以下日数 (表層雪崩リスク用)
+        SUM(is_below_zero) OVER (
+            PARTITION BY mountain_name
+            ORDER BY date
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+        ) AS days_below_zero_7d
+
+    FROM daily_agg
+)
+
+SELECT
+    mountain_name,
+    latitude,
+    longitude,
+    elevation,
+    date,
+    temp_min,
+    temp_max,
+    ROUND(temp_avg::NUMERIC, 2)             AS temp_avg,
+    ROUND(temp_moving_avg_3d::NUMERIC, 2)   AS temp_moving_avg_3d,
+    ROUND(temp_rise_24h::NUMERIC, 2)        AS temp_rise_24h,
+    snowfall_daily,
+    snowfall_72h,
+    windspeed_max,
+    is_below_zero,
+    days_below_zero_7d
+
+FROM with_features
+  );
+[0m15:35:37.832028 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.001 seconds
+[0m15:35:37.834137 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.834284 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.stg_weather_daily"} */
+alter table "mountain_db"."stg"."stg_weather_daily" rename to "stg_weather_daily__dbt_backup"
+[0m15:35:37.834607 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.835589 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.835703 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.stg_weather_daily"} */
+alter table "mountain_db"."stg"."stg_weather_daily__dbt_tmp" rename to "stg_weather_daily"
+[0m15:35:37.835973 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.841839 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: COMMIT
+[0m15:35:37.841990 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.842113 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: COMMIT
+[0m15:35:37.842732 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m15:35:37.844648 [debug] [Thread-1 (]: Applying DROP to: "mountain_db"."stg"."stg_weather_daily__dbt_backup"
+[0m15:35:37.846188 [debug] [Thread-1 (]: Using postgres connection "model.hiking_adviser.stg_weather_daily"
+[0m15:35:37.846319 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.stg_weather_daily"} */
+drop view if exists "mountain_db"."stg"."stg_weather_daily__dbt_backup" cascade
+[0m15:35:37.847101 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m15:35:37.847926 [debug] [Thread-1 (]: On model.hiking_adviser.stg_weather_daily: Close
+[0m15:35:37.848453 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffbb0b9490>]}
+[0m15:35:37.848681 [info ] [Thread-1 (]: 1 of 3 OK created sql view model stg.stg_weather_daily ......................... [[32mCREATE VIEW[0m in 0.04s]
+[0m15:35:37.848917 [debug] [Thread-1 (]: Finished running node model.hiking_adviser.stg_weather_daily
+[0m15:35:37.849324 [debug] [Thread-3 (]: Began running node model.hiking_adviser.out_avalanche_risk
+[0m15:35:37.849498 [info ] [Thread-3 (]: 2 of 3 START sql table model out.out_avalanche_risk ............................ [RUN]
+[0m15:35:37.849724 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.hiking_adviser.out_avalanche_risk'
+[0m15:35:37.849871 [debug] [Thread-3 (]: Began compiling node model.hiking_adviser.out_avalanche_risk
+[0m15:35:37.852566 [debug] [Thread-3 (]: Writing injected SQL for node "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.853185 [debug] [Thread-3 (]: Began executing node model.hiking_adviser.out_avalanche_risk
+[0m15:35:37.860206 [debug] [Thread-3 (]: Writing runtime sql for node "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.860589 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.860696 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: BEGIN
+[0m15:35:37.860791 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m15:35:37.863521 [debug] [Thread-3 (]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.863657 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.863815 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_avalanche_risk"} */
+
+  
+    
+
+  create  table "mountain_db"."out"."out_avalanche_risk__dbt_tmp"
+  
+  
+    as
+  
+  (
+    -- =============================================================================
+-- transform/dbt_project/models/out/out_avalanche_risk.sql
+--
+-- stg_weather_dailyをベースに雪崩リスクを計算するモデル。
+-- out層の役割: ダッシュボード・LLMが直接使える形に整形する。
+--
+-- ここでref()を使うことで:
+-- dbtが「out_avalanche_riskはstg_weather_dailyに依存する」と認識し、
+-- stgを先に実行してからoutを実行する順序を自動で解決する。
+-- =============================================================================
+
+WITH stg AS (
+    -- ref()でdbt管理のモデルを参照
+    -- stg_weather_dailyが先に実行されることが保証される
+    SELECT * FROM "mountain_db"."stg"."stg_weather_daily"
+),
+
+with_risk AS (
+    SELECT
+        mountain_name,
+        latitude,
+        longitude,
+        elevation,
+        date,
+        temp_min,
+        temp_max,
+        temp_avg,
+        temp_moving_avg_3d,
+        temp_rise_24h,
+        snowfall_daily,
+        snowfall_72h,
+        windspeed_max,
+        days_below_zero_7d,
+
+        -- マクロを呼び出す。
+        -- macros/risk_levels.sqlで定義したJinja2マクロ。
+        -- macro_name(arg1, arg2) の形式で呼び出す。
+        -- dbt runの際にSQLに展開されて実行される。
+        
+CASE
+    WHEN snowfall_72h >= 30
+     AND days_below_zero_7d >= 3 THEN 'HIGH'
+    WHEN snowfall_72h >= 15   THEN 'MEDIUM'
+    ELSE 'LOW'
+END
+
+            AS surface_avalanche_risk,
+
+        
+CASE
+    WHEN temp_rise_24h > 3
+     AND windspeed_max > 10 THEN 'HIGH'
+    WHEN temp_rise_24h > 3  THEN 'MEDIUM'
+    ELSE 'LOW'
+END
+
+            AS full_depth_avalanche_risk,
+
+        
+CASE
+    WHEN windspeed_max >= 15 THEN '中止推奨'
+    WHEN windspeed_max >= 10 THEN '要注意'
+    ELSE '問題なし'
+END
+
+            AS wind_safety_level
+
+    FROM stg
+),
+
+-- 総合リスクレベルの計算
+-- 3つのリスクのうち最も高いものを総合リスクとする
+final AS (
+    SELECT
+        *,
+        CASE
+            WHEN surface_avalanche_risk  = 'HIGH'
+              OR full_depth_avalanche_risk = 'HIGH'
+              OR wind_safety_level         = '中止推奨' THEN 'HIGH'
+            WHEN surface_avalanche_risk  = 'MEDIUM'
+              OR full_depth_avalanche_risk = 'MEDIUM'
+              OR wind_safety_level         = '要注意'   THEN 'MEDIUM'
+            ELSE 'LOW'
+        END AS overall_risk_level
+    FROM with_risk
+)
+
+SELECT * FROM final
+  );
+  
+[0m15:35:37.866208 [debug] [Thread-3 (]: SQL status: SELECT 80 in 0.002 seconds
+[0m15:35:37.868461 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.868593 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_avalanche_risk"} */
+alter table "mountain_db"."out"."out_avalanche_risk" rename to "out_avalanche_risk__dbt_backup"
+[0m15:35:37.868792 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.869704 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.869811 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_avalanche_risk"} */
+alter table "mountain_db"."out"."out_avalanche_risk__dbt_tmp" rename to "out_avalanche_risk"
+[0m15:35:37.869977 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.870396 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: COMMIT
+[0m15:35:37.870511 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.870609 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: COMMIT
+[0m15:35:37.871085 [debug] [Thread-3 (]: SQL status: COMMIT in 0.000 seconds
+[0m15:35:37.871810 [debug] [Thread-3 (]: Applying DROP to: "mountain_db"."out"."out_avalanche_risk__dbt_backup"
+[0m15:35:37.872720 [debug] [Thread-3 (]: Using postgres connection "model.hiking_adviser.out_avalanche_risk"
+[0m15:35:37.872828 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_avalanche_risk"} */
+drop table if exists "mountain_db"."out"."out_avalanche_risk__dbt_backup" cascade
+[0m15:35:37.873544 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m15:35:37.873966 [debug] [Thread-3 (]: On model.hiking_adviser.out_avalanche_risk: Close
+[0m15:35:37.874179 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb69510d0>]}
+[0m15:35:37.874390 [info ] [Thread-3 (]: 2 of 3 OK created sql table model out.out_avalanche_risk ....................... [[32mSELECT 80[0m in 0.02s]
+[0m15:35:37.874618 [debug] [Thread-3 (]: Finished running node model.hiking_adviser.out_avalanche_risk
+[0m15:35:37.874916 [debug] [Thread-2 (]: Began running node model.hiking_adviser.out_mountain_summary
+[0m15:35:37.875134 [info ] [Thread-2 (]: 3 of 3 START sql table model out.out_mountain_summary .......................... [RUN]
+[0m15:35:37.875379 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_mountain_db_stg, now model.hiking_adviser.out_mountain_summary)
+[0m15:35:37.875520 [debug] [Thread-2 (]: Began compiling node model.hiking_adviser.out_mountain_summary
+[0m15:35:37.876577 [debug] [Thread-2 (]: Writing injected SQL for node "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.876958 [debug] [Thread-2 (]: Began executing node model.hiking_adviser.out_mountain_summary
+[0m15:35:37.877957 [debug] [Thread-2 (]: Writing runtime sql for node "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.878241 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.878336 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: BEGIN
+[0m15:35:37.878441 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m15:35:37.881064 [debug] [Thread-2 (]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.881201 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.881352 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_mountain_summary"} */
+
+  
+    
+
+  create  table "mountain_db"."out"."out_mountain_summary__dbt_tmp"
+  
+  
+    as
+  
+  (
+    -- =============================================================================
+-- transform/dbt_project/models/out/out_mountain_summary.sql
+--
+-- ダッシュボードの地図表示とLLMへのコンテキスト入力用の最終サマリー。
+-- out_avalanche_riskに天気の読みやすいラベルを追加したモデル。
+-- =============================================================================
+
+WITH risk AS (
+    SELECT * FROM "mountain_db"."out"."out_avalanche_risk"
+),
+
+final AS (
+    SELECT
+        mountain_name,
+        latitude,
+        longitude,
+        elevation,
+        date,
+
+        -- 気温サマリー
+        ROUND(temp_min::numeric, 1)            AS temp_min,
+        ROUND(temp_max::numeric, 1)            AS temp_max,
+        ROUND(temp_avg::numeric, 1)            AS temp_avg,
+        ROUND(temp_moving_avg_3d::numeric, 1)  AS temp_moving_avg_3d,
+        ROUND(temp_rise_24h::numeric, 1)       AS temp_rise_24h,
+
+        -- 降雪・風速
+        ROUND(snowfall_daily::numeric, 1)      AS snowfall_daily,
+        ROUND(snowfall_72h::numeric, 1)        AS snowfall_72h,
+        ROUND(windspeed_max::numeric, 1)       AS windspeed_max,
+        days_below_zero_7d,
+
+        -- リスクレベル
+        surface_avalanche_risk,
+        full_depth_avalanche_risk,
+        wind_safety_level,
+        overall_risk_level,
+
+        -- LLM用の気温トレンドラベル
+        -- 数値を自然言語に変換しておくことで、LLMへ渡すコンテキストが読みやすくなる
+        CASE
+            WHEN temp_rise_24h >  3 THEN '急上昇'
+            WHEN temp_rise_24h >  1 THEN '上昇'
+            WHEN temp_rise_24h < -3 THEN '急低下'
+            WHEN temp_rise_24h < -1 THEN '低下'
+            ELSE '安定'
+        END AS temp_trend_label,
+
+        -- 今日かどうかのフラグ（ダッシュボードで「今日」を強調表示するため）
+        CASE WHEN date = CURRENT_DATE THEN true ELSE false END AS is_today,
+
+        -- 予報か過去データかのフラグ
+        CASE WHEN date >= CURRENT_DATE THEN '予報' ELSE '実績' END AS data_type
+
+    FROM risk
+)
+
+SELECT * FROM final
+ORDER BY mountain_name, date
+  );
+  
+[0m15:35:37.882481 [debug] [Thread-2 (]: SQL status: SELECT 80 in 0.001 seconds
+[0m15:35:37.883435 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.883548 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_mountain_summary"} */
+alter table "mountain_db"."out"."out_mountain_summary" rename to "out_mountain_summary__dbt_backup"
+[0m15:35:37.883720 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.884614 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.884732 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_mountain_summary"} */
+alter table "mountain_db"."out"."out_mountain_summary__dbt_tmp" rename to "out_mountain_summary"
+[0m15:35:37.884894 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m15:35:37.885258 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: COMMIT
+[0m15:35:37.885362 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.885454 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: COMMIT
+[0m15:35:37.885706 [debug] [Thread-2 (]: SQL status: COMMIT in 0.000 seconds
+[0m15:35:37.886443 [debug] [Thread-2 (]: Applying DROP to: "mountain_db"."out"."out_mountain_summary__dbt_backup"
+[0m15:35:37.886648 [debug] [Thread-2 (]: Using postgres connection "model.hiking_adviser.out_mountain_summary"
+[0m15:35:37.886755 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: /* {"app": "dbt", "dbt_version": "1.8.9", "profile_name": "hiking_adviser", "target_name": "dev", "node_id": "model.hiking_adviser.out_mountain_summary"} */
+drop table if exists "mountain_db"."out"."out_mountain_summary__dbt_backup" cascade
+[0m15:35:37.887370 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m15:35:37.887807 [debug] [Thread-2 (]: On model.hiking_adviser.out_mountain_summary: Close
+[0m15:35:37.888093 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'bf0980e8-fa34-41b6-8abe-a9daad69a45e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb6aafb30>]}
+[0m15:35:37.888416 [info ] [Thread-2 (]: 3 of 3 OK created sql table model out.out_mountain_summary ..................... [[32mSELECT 80[0m in 0.01s]
+[0m15:35:37.888707 [debug] [Thread-2 (]: Finished running node model.hiking_adviser.out_mountain_summary
+[0m15:35:37.889259 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.889392 [debug] [MainThread]: On master: BEGIN
+[0m15:35:37.889479 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m15:35:37.892112 [debug] [MainThread]: SQL status: BEGIN in 0.003 seconds
+[0m15:35:37.892222 [debug] [MainThread]: On master: COMMIT
+[0m15:35:37.892315 [debug] [MainThread]: Using postgres connection "master"
+[0m15:35:37.892400 [debug] [MainThread]: On master: COMMIT
+[0m15:35:37.892523 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m15:35:37.892609 [debug] [MainThread]: On master: Close
+[0m15:35:37.892728 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:35:37.892820 [debug] [MainThread]: Connection 'model.hiking_adviser.out_mountain_summary' was properly closed.
+[0m15:35:37.892901 [debug] [MainThread]: Connection 'model.hiking_adviser.stg_weather_daily' was properly closed.
+[0m15:35:37.892978 [debug] [MainThread]: Connection 'model.hiking_adviser.out_avalanche_risk' was properly closed.
+[0m15:35:37.893112 [info ] [MainThread]: 
+[0m15:35:37.893261 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 0.13 seconds (0.13s).
+[0m15:35:37.893672 [debug] [MainThread]: Command end result
+[0m15:35:37.907014 [info ] [MainThread]: 
+[0m15:35:37.907203 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m15:35:37.907384 [info ] [MainThread]: 
+[0m15:35:37.907568 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m15:35:37.907955 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.35043266, "process_in_blocks": "0", "process_kernel_time": 0.03799, "process_mem_max_rss": "123688", "process_out_blocks": "7787", "process_user_time": 0.823796}
+[0m15:35:37.908135 [debug] [MainThread]: Command `dbt run` succeeded at 15:35:37.908099 after 0.35 seconds
+[0m15:35:37.908275 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb99ba8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffba369fa0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb924e7e0>]}
+[0m15:35:37.908398 [debug] [MainThread]: Flushing usage events

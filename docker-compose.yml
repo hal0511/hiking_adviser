@@ -60,7 +60,7 @@ services:
       - ./transform:/app
       - transform_venv:/app/.venv
     working_dir: /app
-    command: ["uv", "run", "dbt", "run", "--profiles-dir", "/app"]
+    command: ["uv", "run", "dbt", "run", "--profiles-dir", "/app", "--project-dir", "/app/dbt_project"]
     depends_on:
       db:
         condition: service_healthy
@@ -76,27 +76,30 @@ services:
   # -----------------------------------------------
   # dashboard: Dash + Ollama API連携 (Looker 疑似)
   # -----------------------------------------------
-  # dashboard:
-  #   image: python:3.12-slim
-  #   container_name: dashboard
-  #   volumes:
-  #     - ./dashboard:/app
-  #   working_dir: /app
-  #   command: ["python", "app.py"]
-  #   ports:
-  #     - "8050:8050"
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - datanet
-  #   environment:
-  #     DB_HOST: db
-  #     DB_PORT: 5432
-  #     DB_USER: admin
-  #     DB_PASSWORD: password
-  #     DB_NAME: mountain_db
-  #     OLLAMA_HOST: http://[mac-miniのIP]:11434
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: dashboard
+    volumes:
+      - ./dashboard:/app
+      - dashboard_venv:/app/.venv
+    working_dir: /app
+    command: ["uv", "run", "python", "app.py"]
+    ports:
+      - "8050:8050"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - datanet
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: mountain_db
+      OLLAMA_HOST: http://192.168.4.145:11434
 
 # -----------------------------------------------
 # ネットワーク: 全コンテナ共通
@@ -113,3 +116,4 @@ volumes:
   db_data:
   ingest_venv:
   transform_venv:
+  dashboard_venv:

@@ -49,3 +49,22 @@ project/
         ├── __init__.py
         └── postgres.py          ← raw層への投入
 ```
+
+```
+dashboard/
+├── Dockerfile
+├── pyproject.toml
+├── app.py                  # エントリーポイント（薄く書く）
+├── components/             # UI部品
+│   ├── __init__.py
+│   ├── map.py              # 地図コンポーネント
+│   ├── chart.py            # 天気推移グラフ
+│   └── advisor.py          # LLMアドバイザー
+├── data/                   # DBアクセス
+│   ├── __init__.py
+│   └── query.py            # Postgresへのクエリ
+└── llm/                    # LLM連携
+    ├── __init__.py
+    ├── client.py           # Ollama APIクライアント
+    └── prompt.py           # プロンプト生成ロジック
+```
