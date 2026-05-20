@@ -63,12 +63,13 @@ def _fetch_single(mountain: dict) -> list[dict]:
         #   precipitation        : 降水量(mm)
         #   snowfall             : 降雪量(cm)
         #   snow_depth           : 積雪深(m)
-        #   windspeed_10m        : 地上10mの風速(km/h)
+        #   windspeed_10m        : 地上10mの風速(m/s)
+        #   winddirection_10m    : 地上10mの風向(気象学的、0=北から、時計回り)
         #   weathercode          : 天気コード(WMO標準)
-        "hourly": "temperature_2m,precipitation,snowfall,snow_depth,windspeed_10m,weathercode",
+        "hourly": "temperature_2m,precipitation,precipitation_probability,snowfall,snow_depth,windspeed_10m,winddirection_10m,weathercode,cloudcover_low,cloudcover_mid,cloudcover_high",
 
         # 風速単位
-        "wind_speed_unit": 'ms',
+        "wind_speed_unit": "ms",
 
         # タイムゾーンをAsia/Tokyoにすると時刻がJSTで返ってくる。
         "timezone": "Asia/Tokyo",
@@ -104,9 +105,9 @@ def _parse_hourly(mountain: dict, data: dict) -> list[dict]:
     各項目が時刻の配列になっている。例:
     {
         "hourly": {
-            "time":            ["2024-01-01T00:00", "2024-01-01T01:00", ...],
-            "temperature_2m":  [-5.2, -5.8, ...],
-            "precipitation":   [0.0, 0.1, ...],
+            "time":               ["2024-01-01T00:00", "2024-01-01T01:00", ...],
+            "temperature_2m":     [-5.2, -5.8, ...],
+            "winddirection_10m":  [270, 285, ...],  # 度(°)、北=0、時計回り
             ...
         }
     }
@@ -122,18 +123,23 @@ def _parse_hourly(mountain: dict, data: dict) -> list[dict]:
     records = []
     for i, time_str in enumerate(times):
         record = {
-            "mountain_name":   mountain["name"],
-            "latitude":        mountain["lat"],
-            "longitude":       mountain["lon"],
-            "elevation":       mountain["elevation"],
-            "forecast_time":   time_str,
-            "temperature_2m":  hourly["temperature_2m"][i],
-            "precipitation":   hourly["precipitation"][i],
-            "snowfall":        hourly["snowfall"][i],
-            "snow_depth":      hourly["snow_depth"][i],
-            "windspeed_10m":   hourly["windspeed_10m"][i],
-            "weathercode":     hourly["weathercode"][i],
-            "fetched_at":      fetched_at,
+            "mountain_name":      mountain["name"],
+            "latitude":           mountain["lat"],
+            "longitude":          mountain["lon"],
+            "elevation":          mountain["elevation"],
+            "forecast_time":      time_str,
+            "temperature_2m":           hourly["temperature_2m"][i],
+            "precipitation":            hourly["precipitation"][i],
+            "precipitation_probability": hourly["precipitation_probability"][i],
+            "snowfall":                 hourly["snowfall"][i],
+            "snow_depth":               hourly["snow_depth"][i],
+            "windspeed_10m":            hourly["windspeed_10m"][i],
+            "winddirection_10m":        hourly["winddirection_10m"][i],
+            "weathercode":              hourly["weathercode"][i],
+            "cloudcover_low":           hourly["cloudcover_low"][i],
+            "cloudcover_mid":           hourly["cloudcover_mid"][i],
+            "cloudcover_high":          hourly["cloudcover_high"][i],
+            "fetched_at":               fetched_at,
         }
         records.append(record)
 

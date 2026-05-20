@@ -1,0 +1,128 @@
+/* ============================================================
+   Global styles — 緑×青の自然テーマ
+   Dash は assets/ 配下の .css を自動で読み込む
+   ============================================================ */
+
+body {
+  background-color: #eef6f0;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---- ヘッダー ---- */
+.app-header {
+  background: linear-gradient(135deg, #1b4332 0%, #023e8a 100%);
+  border-radius: 10px;
+  padding: 14px 22px;
+  margin-bottom: 16px;
+}
+
+.app-header h4 {
+  color: #ffffff;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.app-header .subtitle {
+  color: #90e0ef;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---- パネル共通 ---- */
+.side-panel,
+.main-panel {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  height: 100%;
+}
+
+.side-panel {
+  border: 1px solid #b7e4c7;
+}
+
+.main-panel {
+  border: 1px solid #90e0ef;
+}
+
+/* ---- 山リスト ---- */
+.mountain-list-label {
+  color: #1b4332;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+
+.mountain-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.mountain-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mountain-scroll::-webkit-scrollbar-thumb {
+  background-color: #b7e4c7;
+  border-radius: 4px;
+}
+
+/* アクティブアイテムを緑に */
+.list-group-item.active,
+.list-group-item.active:focus,
+.list-group-item.active:hover {
+  background-color: #40916c !important;
+  border-color: #40916c !important;
+  color: #ffffff !important;
+}
+
+/* ---- 山追加ボタン ---- */
+.btn-add-mountain {
+  background-color: #0077b6 !important;
+  border-color: #023e8a !important;
+  color: #ffffff !important;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.btn-add-mountain:hover {
+  background-color: #023e8a !important;
+  border-color: #023e8a !important;
+}
+
+/* ---- コントロール行 ---- */
+.controls-bar {
+  background-color: #f0faf5;
+  border: 1px solid #b7e4c7;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.controls-bar .fw-semibold {
+  color: #1b4332;
+  font-size: 13px;
+}
+
+/* ---- モーダル ---- */
+.modal-header {
+  background: linear-gradient(135deg, #1b4332 0%, #0077b6 100%);
+  color: white;
+  border-bottom: none;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+/* ---- エラーテキスト ---- */
+.modal-error {
+  color: #e63946;
+  font-size: 13px;
+  min-height: 20px;
+}

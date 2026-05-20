@@ -64,6 +64,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      ingest:
+        condition: service_completed_successfully
     networks:
       - datanet
     environment:
@@ -91,6 +93,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      transform:
+        condition: service_completed_successfully
     networks:
       - datanet
     environment:

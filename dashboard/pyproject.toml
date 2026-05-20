@@ -9,6 +9,7 @@ dependencies = [
     "plotly>=5.22.0",
     "psycopg2-binary>=2.9.0",
     "pandas>=2.2.0",
+    "requests>=2.31.0",
 ]
 
 [dependency-groups]
