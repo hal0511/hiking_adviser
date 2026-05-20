@@ -12,7 +12,7 @@ import logging
 import sys
 
 from fetcher.weather import fetch_weather
-from loader.postgres import load_to_db, setup_schema
+from loader.postgres import load_to_db, setup_schema, upsert_mountains
 
 # -----------------------------------------------------------------------------
 # ロギング設定
@@ -28,17 +28,18 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # -----------------------------------------------------------------------------
-# 対象の山リスト
-# 本来はGoogle Maps APIや別DBから取得するが、
-# Phase1ではシンプルに定数として定義する。
-# 緯度経度はOpen-MeteoのAPIに渡す。
+# デフォルト山リスト（初期シードデータ）
+#
+# ユーザーがダッシュボードから追加した山はDBに永続化される。
+# このリストはDBが空のとき（初回起動時）に投入するデフォルトセット。
+# 2回目以降の起動では upsert なのでデータが重複することはない。
 # -----------------------------------------------------------------------------
-MOUNTAINS = [
-    {"name": "赤岳",       "lat": 35.9697, "lon": 138.3706, "elevation": 2899},
-    {"name": "硫黄岳",     "lat": 35.9811, "lon": 138.3703, "elevation": 2760},
-    {"name": "天狗岳",     "lat": 36.0069, "lon": 138.3572, "elevation": 2646},
-    {"name": "蓼科山",     "lat": 36.1053, "lon": 138.3008, "elevation": 2531},
-    {"name": "編笠山",     "lat": 35.9303, "lon": 138.3608, "elevation": 2524},
+DEFAULT_MOUNTAINS = [
+    {"name": "赤岳",   "lat": 35.9697, "lon": 138.3706, "elevation": 2899},
+    {"name": "硫黄岳", "lat": 35.9811, "lon": 138.3703, "elevation": 2760},
+    {"name": "天狗岳", "lat": 36.0069, "lon": 138.3572, "elevation": 2646},
+    {"name": "蓼科山", "lat": 36.1053, "lon": 138.3008, "elevation": 2531},
+    {"name": "編笠山", "lat": 35.9303, "lon": 138.3608, "elevation": 2524},
 ]
 
 
@@ -51,13 +52,33 @@ def main() -> None:
     logger.info("Step 1: setting up database schema")
     setup_schema()
 
-    # Step 2: 天気データの取得
-    logger.info("Step 2: fetching weather data for %d mountains", len(MOUNTAINS))
-    records = fetch_weather(MOUNTAINS)
+    # Step 2: デフォルト山リストをDBに登録（初回のみ実質INSERT、以降はupsert）
+    # ダッシュボードからユーザーが追加した山も raw.mountains に入っており、
+    # ここでは上書きしない（upsert: 同名なら座標が変わった場合のみ更新）。
+    logger.info("Step 2: upserting default mountains to raw.mountains")
+    upsert_mountains(DEFAULT_MOUNTAINS)
+
+    # Step 3: DBの山リストを読んで天気データを取得
+    # ユーザーが追加した山も含めて全山の天気を取得するため、
+    # 定数ではなくDBから読む。
+    from loader.postgres import _get_connection
+    conn = _get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT name, latitude::float, longitude::float, elevation FROM raw.mountains")
+            mountains = [
+                {"name": r[0], "lat": r[1], "lon": r[2], "elevation": r[3]}
+                for r in cur.fetchall()
+            ]
+    finally:
+        conn.close()
+
+    logger.info("Step 3: fetching weather data for %d mountains", len(mountains))
+    records = fetch_weather(mountains)
     logger.info("fetched %d records", len(records))
 
-    # Step 3: DBへの投入
-    logger.info("Step 3: loading records into raw schema")
+    # Step 4: DBへの投入
+    logger.info("Step 4: loading records into raw schema")
     load_to_db(records)
 
     logger.info("=== ingest pipeline complete ===")
