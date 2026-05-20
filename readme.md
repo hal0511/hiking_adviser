@@ -1,70 +1,130 @@
-# アプリ概要
-1. 天気予報や記録を収集して次に登る山選びに役立てたい
-2. 山リストは登録しておく
-    - 山リストはgoogle mapのリストと同期できると良い
-    - google mapのAPIは認証がやや面倒らしいので後回しok
-    - 初めは山探し必要な名称などで
-3. データソースの候補
-    - Open-Meteo
-    - 気象庁
-    - tenki.jp
-4. mapへのプロットでGUIにできると良い
-    - BIよろしく使いたい
-5. llmの処理挟めるといいね
-6. ブラウザアプリの形式をとりたい
-    - Dashがいいらしい
+# 登山天気ダッシュボード
 
-# 勉強したいこと
-- Python BIのフレームワーク
-- パイプライン (source -> postgresql -> dbt -> bi)
-- docker-compose
+山岳気象の予報・実績を一覧できるブラウザアプリ。翌日の登山可否判断を支援する。
 
-# ざっくりフェーズ分け
+---
 
-Phase 1: パイプライン基盤  
-  └─ 天気データ取得 → Postgres → dbt  
+## 起動方法
 
-Phase 2: LLM連携  
-  └─ dbt処理済みデータ → Ollama → 山行アドバイス  
-
-Phase 3: ダッシュボード  
-  └─ 地図表示 + 天気推移 + LLM出力  
-
-Phase 4: (余裕あれば)  
-  └─ トレーニング記録との統合  
-
-# ディレクトリ構成
+```bash
+docker-compose up --build
 ```
-project/
-├── Makefile
+
+ブラウザで http://localhost:8050 を開く。
+
+> 初回起動時は ingest（天気データ取得）と transform（dbt）が完了してから dashboard が立ち上がる。
+
+---
+
+## 使い方
+
+### 山の登録・解除
+
+- **「+ 山を追加」ボタン** → 山名・緯度・経度・標高を入力して追加
+  - 追加直後に Open-Meteo から天気データを取得してグラフに反映される
+  - 緯度・経度は Google マップで場所を右クリックすると確認できる
+- **チェックボックス + 「登録解除」ボタン** → リストから複数選択して一括削除
+  - 対応する天気データも合わせて削除される
+
+### 表示する山を絞り込む
+
+- **「グラフを表示する山」ドロップダウン**（地図の上）で表示対象を選択
+  - 選択した山はオレンジ、クリックで選んだ山は赤、非選択はグレーで地図に表示
+  - 未選択の場合は全山表示
+
+### 山を選択してグラフを見る
+
+- 地図または左下リストの山名をクリックすると選択状態になる
+- 選択した山を中心に距離順で並び替えたグラフが右側に表示される
+
+### 明日のサマリーカード
+
+グラフエリア上部に翌日の予報サマリーが表示される。
+
+| カード枠色 | 条件 |
+|---|---|
+| 緑 | 最大風速 15m/s 未満 |
+| オレンジ | 最大風速 15m/s 以上 |
+| 赤 | 最大風速 20m/s 以上 |
+
+### グラフのコントロール
+
+| 項目 | 説明 |
+|---|---|
+| 第1軸（左）/ 第2軸（右） | 気温・降雪量・風速風向・降水確率・雲量から選択。2軸同時表示可 |
+| 粒度 | 1h / 3h / 6h / 12h で時間集約を切り替え |
+| 表示期間 | -7日〜+7日の範囲でスライダー調整（デフォルト: 過去3日〜7日後） |
+
+---
+
+## ディレクトリ構成
+
+```
+.
 ├── docker-compose.yml
-└── ingest/
+├── makefile
+├── readme.md
+│
+├── ingest/                          # データ取得・DB投入（Lambda / Dataflow 相当）
+│   ├── Dockerfile
+│   ├── pyproject.toml
+│   ├── main.py                      # エントリーポイント
+│   ├── fetcher/
+│   │   └── weather.py               # Open-Meteo API 取得
+│   └── loader/
+│       └── postgres.py              # raw層への投入・スキーマ管理
+│
+├── transform/                       # dbt による3層変換（dbt Cloud / Dataform 相当）
+│   ├── Dockerfile
+│   ├── pyproject.toml
+│   ├── profiles.yml
+│   └── dbt_project/
+│       ├── dbt_project.yml
+│       ├── macros/
+│       │   ├── generate_schema_name.sql
+│       │   └── risk_levels.sql      # 雪崩リスク判定ロジック
+│       ├── models/
+│       │   ├── stg/
+│       │   │   └── stg_weather_daily.sql   # raw → 日次集約
+│       │   └── out/
+│       │       ├── out_avalanche_risk.sql  # リスクスコア算出
+│       │       └── out_mountain_summary.sql # ダッシュボード向け最終テーブル
+│       └── tests/
+│
+└── dashboard/                       # Dash アプリ（Looker / Metabase 相当）
     ├── Dockerfile
     ├── pyproject.toml
-    ├── main.py                  ← 指揮者。薄く書く
-    ├── fetcher/
-    │   ├── __init__.py
-    │   └── weather.py           ← Open-Meteo API取得
-    └── loader/
-        ├── __init__.py
-        └── postgres.py          ← raw層への投入
+    ├── app.py                       # エントリーポイント・コールバック定義
+    ├── assets/
+    │   └── style.css                # グローバルスタイル（緑×青テーマ）
+    ├── components/
+    │   ├── layout.py                # ページレイアウト定義
+    │   ├── map.py                   # 地図コンポーネント
+    │   ├── chart.py                 # 天気推移グラフ（デュアルY軸対応）
+    │   └── advisor.py               # LLMアドバイザー（未実装）
+    ├── data/
+    │   └── query.py                 # PostgreSQL クエリ・Open-Meteo 取得
+    ├── llm/
+    │   ├── client.py                # Ollama API クライアント
+    │   └── prompt.py                # プロンプト生成ロジック
+    └── utils/
+        └── geo.py                   # ハバーサイン距離計算
 ```
 
+---
+
+## データフロー
+
 ```
-dashboard/
-├── Dockerfile
-├── pyproject.toml
-├── app.py                  # エントリーポイント（薄く書く）
-├── components/             # UI部品
-│   ├── __init__.py
-│   ├── map.py              # 地図コンポーネント
-│   ├── chart.py            # 天気推移グラフ
-│   └── advisor.py          # LLMアドバイザー
-├── data/                   # DBアクセス
-│   ├── __init__.py
-│   └── query.py            # Postgresへのクエリ
-└── llm/                    # LLM連携
-    ├── __init__.py
-    ├── client.py           # Ollama APIクライアント
-    └── prompt.py           # プロンプト生成ロジック
+Open-Meteo API
+      ↓
+  ingest（起動時に実行）
+      ↓
+raw.weather_forecast  /  raw.mountains
+      ↓
+  transform（dbt: raw → stg → out）
+      ↓
+out.out_mountain_summary
+      ↓
+  dashboard（常時起動）
 ```
