@@ -16,15 +16,15 @@ requires-python = ">=3.12"
 dependencies = [
     # HTTPリクエスト。天気APIやGoogle Maps APIの呼び出しに使う。
     "requests>=2.32.0",
-
     # PostgreSQL接続ドライバ。
     # psycopg2-binary: C拡張をバイナリで提供。コンパイル不要で楽。
     # 本番ではpsycopg2（ソースビルド）の方が推奨されるが、学習用はbinaryでOK。
     "psycopg2-binary>=2.9.0",
-
     # 環境変数を.envファイルから読み込む。
     # DBのパスワードなどをコードにハードコードしないためのお作法。
     "python-dotenv>=1.0.0",
+    # 外部APIのレスポンスを実行時に型チェックする (fetcher/weather.py の WeatherRecord)。
+    "pydantic>=2.0",
 ]
 
 [dependency-groups]
@@ -32,3 +32,7 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+
+# tests/ から fetcher, loader を import できるように、ingest/ を import パスに入れる
+[tool.pytest.ini_options]
+pythonpath = ["."]
