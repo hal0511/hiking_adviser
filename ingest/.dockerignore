@@ -1,0 +1,4 @@
+# ローカルの仮想環境をイメージにコピーしない（イメージ内で uv sync した .venv を上書きしてしまうため）
+.venv/
+__pycache__/
+.pytest_cache/

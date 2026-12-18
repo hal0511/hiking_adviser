@@ -65,14 +65,19 @@ docker-compose up --build
 ├── makefile
 ├── readme.md
 │
+├── docs/
+│   └── study/                       # 勉強の記録（ingest / transform の学習ノート）
+│
 ├── ingest/                          # データ取得・DB投入（Lambda / Dataflow 相当）
 │   ├── Dockerfile
 │   ├── pyproject.toml
-│   ├── main.py                      # エントリーポイント
+│   ├── main.py                      # エントリーポイント（ステップごとの経過時間をログ出力）
 │   ├── fetcher/
-│   │   └── weather.py               # Open-Meteo API 取得
-│   └── loader/
-│       └── postgres.py              # raw層への投入・スキーマ管理
+│   │   └── weather.py               # Open-Meteo API 取得・pydantic で型チェック
+│   ├── loader/
+│   │   ├── postgres.py              # raw層への投入・スキーマ管理
+│   │   └── sql/                     # CREATE / UPSERT / SELECT の SQL ファイル
+│   └── tests/                       # pytest（DB不要のテスト + DBを使うテスト）
 │
 ├── transform/                       # dbt による3層変換（dbt Cloud / Dataform 相当）
 │   ├── Dockerfile
